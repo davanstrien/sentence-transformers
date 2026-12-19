@@ -72,14 +72,15 @@ Same applies to `CachedSpladeLoss`, `CachedGISTEmbedLoss`, and any other `Cached
 
 ## Hub push fails
 
-**Symptom:** `HTTPError: 401` or `403` during `push_to_hub`.
+**Symptom:** `HTTPError: 401`, `403`, or `409` during `push_to_hub`.
 
 **Fixes:**
 
 1. Run `hf auth whoami`. If it fails, run `hf auth login`.
 2. Token needs **write** permission. Regenerate from https://huggingface.co/settings/tokens.
 3. Repo either must exist and you have write access, or `hub_private_repo=True`/`False` is set so the library can create it.
-4. On HF Jobs: pass `secrets={"HF_TOKEN": "$HF_TOKEN"}` on the job submission.
+4. On `409 Conflict` (repo already exists, e.g. created by in-trainer `push_to_hub=True` or pre-created as private): pass `exist_ok=True` to `model.push_to_hub(...)`.
+5. On HF Jobs: pass `secrets={"HF_TOKEN": "$HF_TOKEN"}` on the job submission.
 
 ## Tracker (Trackio / W&B / TensorBoard) not logging
 

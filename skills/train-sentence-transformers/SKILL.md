@@ -79,7 +79,7 @@ These are non-negotiable contracts. Implementation lives in the production templ
 
 - Capture the pre-training evaluator score as `baseline_eval` **before** `trainer.train()`.
 - Emit a single end-of-run line: `VERDICT: WIN|MARGINAL|REGRESSION | score=... | baseline=... | delta=...`. A monitor scrapes for this.
-- Silence `httpx`, `httpcore`, `huggingface_hub`, `urllib3`, `filelock`, `fsspec` to WARNING (otherwise HF download URLs flood the agent's context).
+- Silence `httpx`, `httpx2`, `httpcore`, `httpcore2`, `huggingface_hub`, `urllib3`, `filelock`, `fsspec` to WARNING (otherwise HF download URLs flood the agent's context).
 - Tee logs to `logs/{RUN_NAME}.log`.
 - End with `model.push_to_hub(...)` wrapped in `try/except`.
 - Smoke-test before any long run (`max_steps=1` + tiny dataset slice). The production templates show one common pattern (`SMOKE_TEST` env var).

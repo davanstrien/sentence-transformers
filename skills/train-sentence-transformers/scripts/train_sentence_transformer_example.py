@@ -108,7 +108,7 @@ def setup_logging():
         handlers=[logging.StreamHandler(), logging.FileHandler(f"logs/{RUN_NAME}.log")],
         force=True,
     )
-    for noisy in ("httpx", "httpcore", "huggingface_hub", "urllib3", "filelock", "fsspec"):
+    for noisy in ("httpx", "httpx2", "httpcore", "httpcore2", "huggingface_hub", "urllib3", "filelock", "fsspec"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
     if torch.cuda.is_available():
         torch.set_float32_matmul_precision("high")  # TF32 on Ampere+, no quality loss
@@ -215,7 +215,7 @@ def main() -> None:
         return
 
     try:
-        commit_url = model.push_to_hub(RUN_NAME)  # public by default. Uses your authenticated user
+        commit_url = model.push_to_hub(RUN_NAME, exist_ok=True)  # public by default. Uses your authenticated user
         logging.info(f"Pushed model to {commit_url.rsplit('/commit/', 1)[0]}")
     except Exception:
         import traceback
